@@ -1,4 +1,4 @@
-name: Template
+name: IntegrateSWI
 on:
   push:
     branches: ["main"]
@@ -9,8 +9,8 @@ on:
         type: string
 env:
   BUILD_TYPE: Release
-  PROJECT_NAME: Template
-  PROJECT_LONG_NAME: Template
+  PROJECT_NAME: IntegrateSWI
+  PROJECT_LONG_NAME: IntegrateSWI
 jobs:
   build-skse:
     runs-on: windows-2022
@@ -40,10 +40,11 @@ jobs:
           cd ${{github.workspace}}/build/bin/release
           mkdir artifacts
           cd artifacts
+          move ${{github.workspace}}/dist/Data ./Data
           mkdir SKSE
           mkdir SKSE/Plugins
-          move ../Template.dll SKSE/Plugins
-          move ../Template.pdb SKSE/Plugins
+          move ../IntegrateSWI.dll SKSE/Plugins
+          move ../IntegrateSWI.pdb SKSE/Plugins
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
         with: 
