@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.6)
 
 project(
-        Template
+        IntegrateSWI
         VERSION 0.0.1
         LANGUAGES CXX)
 set(PROJECT_LICENSE "MIT")
