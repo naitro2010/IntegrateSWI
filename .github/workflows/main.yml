@@ -40,7 +40,9 @@ jobs:
           cd ${{github.workspace}}/build/bin/release
           mkdir artifacts
           cd artifacts
-          move ${{github.workspace}}/dist/Data ./Data
+          move ${{github.workspace}}/dist/Data/Scripts ./Scripts
+          move ${{github.workspace}}/dist/Data/Source ./Source
+          move ${{github.workspace}}/dist/Data/IntegrateSWI.esp ./
           mkdir SKSE
           mkdir SKSE/Plugins
           move ../IntegrateSWI.dll SKSE/Plugins
