@@ -19,6 +19,19 @@ namespace plugin {
         logger::info("onInputLoaded()");
     }
 
+    typedef struct RawProp {
+            RE::BSFixedString name;
+            uint64_t prop_type;
+            uint64_t raw_value;
+            uint64_t array_value;
+    } RawProp;
+    typedef struct RawScript {
+            uint64_t unk_one;               // 00
+            RE::BSFixedString script_name;  // 08
+            uint64_t prop_dword_count;      // 10
+            RawProp props[];                // 18
+    } RawScript;
+        
     void GameEventHandler::onDataLoaded() {
         auto vm = RE::BSScript::Internal::VirtualMachine::GetSingleton();
         if (!vm) {
